@@ -1,0 +1,30 @@
+# Task API
+
+## Локальный запуск
+
+```bash
+python -m venv .venv
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+pytest
+```
+
+## Docker
+
+```bash
+docker compose up --build
+```
+
+Проверка API:
+
+```bash
+curl http://localhost:8000/tasks -H "X-User-Id: 10"
+```
+
+Ожидаемый ответ для пустого списка: `[]`
+
+Проверка health:
+
+```bash
+curl http://localhost:8000/health
+```
